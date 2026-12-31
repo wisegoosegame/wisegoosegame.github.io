@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><title>Who's Wise Goose, o jogo</title>
+<meta name="description" content="O jogo de perguntas em que saber a resposta não chega. 2 a 5 jogadores, 72 cartas e um ganso escondido no telemóvel.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4bd23">
+<link rel="icon" href="img/icon-180.png"><link rel="stylesheet" href="style.css"></head><body>
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(#ffd44d,#f3a81c)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:20px 40px;align-items:center;padding-block:clamp(28px,5vw,64px) clamp(70px,10vw,130px)}
+.logo{font:28px/1 Lilita,Rubik,sans-serif;grid-column:1/-1}
+.hero h1{font-size:clamp(50px,8vw,94px);line-height:.94;color:#fff;-webkit-text-stroke:.15em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .05em 0 var(--ink));padding:.08em}
+.hero p{font-size:21px;font-weight:500;max-width:29em;margin:18px 0 26px}.cta{display:flex;flex-wrap:wrap;gap:16px}
+.hero .g{width:min(100%,520px);margin:auto;animation:sway 2.6s ease-in-out infinite alternate;transform-origin:55% 95%}
+@keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
+@media(max-width:800px){.hero .w{grid-template-columns:1fr}.hero .g{width:min(74vw,340px);grid-row:2}}
+</style>
+<header class="hero"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="rays" fill="#ffe07a" opacity=".55"></g><path fill="#e39a17" d="M0 600c180-70 380-10 600-30s420-70 600-20v160H0z"/><path fill="#cf2a31" d="M0 662c200-44 420 4 640-6s380-34 560-6v60H0z"/></svg>
+<div class="w"><div class="logo">Who’s Wise Goose?</div>
+<div><h1>Saber a resposta não chega</h1><p>Passa a pergunta, rouba-a ou foge dela. Quando o ganso escondido no telemóvel grasnar, quem a tiver tem de responder.</p>
+<div class="cta" id="c1"></div></div>
+<img class="g" src="img/swap.svg" alt="Um ganso a fazer malabarismo com ovos"></div></header>
+
+<style>
+.honk{background:var(--red);color:#fff}.honk .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.honk ol{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px;counter-reset:n;font-size:19px}.honk li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
+.honk li::before{content:counter(n);width:46px;height:54px;border-radius:50%/58% 58% 42% 42%;background:#f7f1e1;color:var(--ink);border:3px solid var(--ink);display:grid;place-content:center;font:24px/1 Lilita,Rubik,sans-serif}.honk li b{display:block;font:24px/1.15 Lilita,Rubik,sans-serif}
+.phone{background:var(--ink);border-radius:44px;padding:14px;max-width:350px;width:100%;margin:auto}
+.scr{background:var(--gold);color:var(--ink);border-radius:32px;min-height:500px;padding:26px 20px 22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:14px}
+.scr img{height:180px;object-fit:contain}.scr h3{font-size:34px}.scr.go{background:var(--card)}.scr.go img{animation:sway .3s ease-in-out infinite alternate}.scr.hk{background:#ffdf7a}.scr.hk h3{font-size:74px;color:var(--red)}.scr .btn{width:100%}.scr .btn:disabled{visibility:hidden}
+@media(max-width:800px){.honk .w{grid-template-columns:1fr}}
+</style>
+<section class="honk band"><div class="w"><div><h2>Lê, joga, honk, responde</h2>
+<ol><li><div><b>Lê a pergunta</b>O ovo no topo da pilha é o prémio.</div></li><li><div><b>Joga cartas sem esperar pela vez</b>Passa a pergunta a um amigo, ou rouba-a se souberes a resposta.</div></li><li><div><b>Honk!</b>Ninguém sabe quando vem. Quem tiver a pergunta fica com ela, mas ainda lha podem trocar por outra.</div></li><li><div><b>Guarda o ovo ou parte o do vizinho</b>Só podes atacar se não tiveres ovos partidos. Se errares, levas um para o ninho.</div></li></ol></div>
+<div class="phone"><div class="scr" id="scr"><img id="pi" src="img/steal.svg" alt=""><div role="status"><h3 id="pt">Experimenta o honk</h3><p id="pp">Vem quando menos esperas. Liga o som.</p></div><button class="btn" id="pb">Começar</button></div></div></div></section>
+
+<style>
+.cards{background:var(--card)}.deck{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(20px,4vw,calc((100vw - 1160px)/2 + 4vw)) 22px;scrollbar-width:thin}
+.deck figure{margin:0;flex:none;width:236px;scroll-snap-align:center}.deck img,.eg img{border-radius:16px;border:2px solid var(--ink);width:100%;height:auto}
+.deck figcaption{padding-top:14px;font-size:17px;line-height:1.4}.deck b{display:block;font:26px/1.1 Lilita,Rubik,sans-serif}
+</style>
+<section class="cards band"><div class="w"><h2>Cinco gansos, zero respeito</h2><p style="font-size:20px;margin-top:14px;max-width:34em">São 46 cartas de ganso. Umas jogam-se antes do honk, outras depois.</p></div><div class="deck" id="deck" tabindex="0" aria-label="Cartas de ganso, desliza para o lado"></div></section>
+
+<style>
+.nest{background:var(--purple);color:#fff}.nest .w{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}.eg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.eg img:nth-child(odd){rotate:-4deg}.eg img:nth-child(even){rotate:3deg;translate:0 14px}.nest p{font-size:20px;margin-top:16px}
+@media(max-width:800px){.nest .w{grid-template-columns:1fr}}
+</style>
+<section class="nest band"><div class="w"><div><h2>Três ovos, um ninho, muitos inimigos</h2><p>Cada carta de ovo tem dois lados: inteiro de um, partido do outro. Só cabem três no ninho, por isso vês logo quem está a ganhar. E quem atacar a seguir.</p></div><div class="eg"><img src="img/card-e1.webp" alt="Carta de mais 1 ovo"><img src="img/card-e2.webp" alt="Carta de mais 2 ovos"><img src="img/card-e3.webp" alt="Carta de mais 3 ovos"><img src="img/card-r1.webp" alt="Carta de menos 1, ovo partido"></div></div></section>
+
+<style>
+.buy .w{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.box{background:var(--card);border:4px solid var(--ink);border-radius:28px;padding:30px;display:grid;gap:18px}
+.box ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.box li{padding-left:32px;position:relative}.box li::before{content:"";position:absolute;left:4px;top:4px;width:15px;height:19px;border:2.5px solid var(--ink);border-radius:50%/58% 58% 42% 42%;background:#fff}
+.box .price{font:64px/1 Lilita,Rubik,sans-serif}.box small{font-size:15px;color:#5f4a2b}.nums{display:grid;grid-template-columns:repeat(3,auto);gap:10px 28px;justify-content:start;margin-top:30px}.nums b{display:block;font:60px/1 Lilita,Rubik,sans-serif}
+@media(max-width:800px){.buy .w{grid-template-columns:1fr}}
+</style>
+<section class="buy band" id="comprar"><div class="w"><div><h2>Leva os gansos para casa</h2><div class="nums"><div><b>2–5</b>jogadores</div><div><b>72</b>cartas</div><div><b>15+</b>minutos</div></div><img src="img/clue.svg" alt="Três gansinhos a sair dos ovos" style="width:min(100%,400px);margin-top:26px"></div>
+<div class="box"><h3>Na caixa</h3><ul><li>46 cartas de ganso</li><li>26 cartas de ovo, com dois lados</li><li>Regras em português</li><li>App grátis, sem registo, em português e inglês</li></ul><div id="shop" style="display:grid;gap:14px"></div></div></div></section>
+
+<style>
+.faq{background:var(--card)}details{border-top:3px solid var(--ink);padding:4px 0}details:last-child{border-bottom:3px solid var(--ink)}summary{cursor:pointer;font:24px/1.2 Lilita,Rubik,sans-serif;padding:16px 0;min-height:44px}details p{padding:0 0 18px;max-width:42em}
+</style>
+<section class="faq band"><div class="w"><h2 style="margin-bottom:30px">Perguntas antes das perguntas</h2>
+<details open><summary>Preciso do telemóvel?</summary><p>Sim, de um para o grupo todo. A app mostra as perguntas e faz o honk. Abre no navegador, sem instalar nada.</p></details>
+<details><summary>E se não houver internet?</summary><p>A app precisa de rede para abrir. Depois de aberta, as perguntas em português funcionam sem ligação.</p></details>
+<details><summary>As cartas estão em inglês. Faz diferença?</summary><p>Pouca. São cinco palavras: Target, Steal, Swap, Clue e Deflect. As regras e as perguntas estão em português.</p></details>
+<details><summary>Quantas perguntas tem?</summary><p>504 em português, muitas sobre Portugal. Em inglês há 61, mais as que a app vai buscar à Open Trivia Database.</p></details>
+<details><summary>Quem sabe mais ganha sempre?</summary><p>Não. Quem sabe tem de conseguir ficar com a pergunta até ao honk, e os outros todos estão a tentar o contrário.</p></details>
+</div></section>
+
+<style>footer{background:var(--ink);color:#ffe9b0;font-size:16px}footer .w{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;padding-block:48px}footer a{display:inline-flex;align-items:center;min-height:44px}footer nav{display:grid;justify-items:start}@media(max-width:700px){footer .w{grid-template-columns:1fr}}</style>
+<footer><div class="w"><div><div class="f" style="font-size:30px;color:#fff;margin-bottom:12px">Who’s Wise Goose?</div><div id="seller"></div></div><nav aria-label="Informação legal"><a href="app/index.html#rules">Regras do jogo</a><a href="legal.html#termos">Condições de venda e devoluções</a><a href="legal.html#privacidade">Privacidade</a><a href="https://www.livroreclamacoes.pt">Livro de Reclamações eletrónico</a></nav></div></footer>
+<script src="config.js"></script><script src="site.js"></script>
+</body></html>
