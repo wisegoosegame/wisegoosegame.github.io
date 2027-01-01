@@ -18,5 +18,6 @@ if($('c1')){
     setTimeout(()=>{clearInterval(t);for(const s of[0,.32]){tone(440,s,.26,.35,'sawtooth');tone(335,s,.26,.3,'square')}ph('hk','target','Honk!','Quem tem a pergunta responde já.','Outra vez')},3000+Math.random()*5000)};
 }
 document.querySelectorAll('[data-v]').forEach(e=>{const k=e.dataset.v,v=k in V?V[k]:k=='preco'?(LOJA.preco?euro(LOJA.preco):''):LOJA[k];e.textContent=v||`[por preencher: ${e.dataset.n}]`});
+if(web(FEEDBACK))document.querySelectorAll('[data-fb]').forEach(e=>e.hidden=false);
 if($('draft'))$('draft').hidden=!!aberta;
 }

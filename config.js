@@ -9,3 +9,6 @@ const LOJA={
   vendedor:{nome:'',nif:'',morada:'',email:'',telefone:''},
   arbitragem:''        // centro de arbitragem de consumo da zona do vendedor
 };
+// Endereço https que recebe as respostas de feedback.html (Google Apps Script).
+// Enquanto estiver vazio, o site não mostra o convite para dar feedback.
+const FEEDBACK='';
