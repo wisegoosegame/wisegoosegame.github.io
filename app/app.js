@@ -62,8 +62,6 @@ const count=()=>{const r=S.stage=='read',all=r?READ:limit(S)/1e3,s=Math.min(all,
 // The question that opens a round gets time to be read, then the hidden timer starts
 const read=()=>{S.stage='read';clock(READ*1e3)};
 const readDone=()=>{S.stage='run';arm();render()};
-// A question from a Swap has no reading time: one clock to read and answer it
-const swapIn=(wait=0)=>{S={...draw(),stage:'answer',swapped:true};clock(wait+limit(S))};
 // Leaving the question pauses the answer clock
 const pause=()=>{if(S.stage=='read')S.left=1;else if(S.stage=='run'){S.stage='ask';delete S.swap;back=[]}else if(S.stage=='answer'&&!S.left)S.left=Math.max(1e3,end-Date.now())};
 const resume=()=>{if(S.stage=='read'&&S.left){delete S.left;read()}else if(S.stage=='answer'&&S.left){clock(S.left);delete S.left}};
@@ -76,11 +74,9 @@ setInterval(()=>{
   if(S?.stage=='read'){if(S.left)return;count();if(Date.now()>=end)readDone();return}
   if(S?.stage=='answer'){if(S.left)return;count();
     if(Date.now()>=end){S.stage='done';S.sel=-1;back=[];tone(180,0,.5,.3,'square');render()}else if(++tick%10==0&&end-Date.now()<5e3)tone(900,0,.04,.08,'square');return}
-  if(S?.stage!='run')return;if(Date.now()>=end){back=[];if(S.swap)swapIn(FLASH);else{S.stage='answer';clock(FLASH+ANSWER*1e3)}honk();$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),FLASH);render()}else if(++tick%5==0)tone(900,0,.04,.08,'square')},100);
-// Before the honk a Swap is blind: play goes on, and the new question only appears at the honk. After the honk it appears at once and the clock starts again.
-const swap=step(()=>{if(S.stage=='run'){S.swap=true;return}back[back.length-1].left=Math.max(1e3,end-Date.now());swapIn()});
-// A double tap must not use up two questions
-$('a').onclick=()=>{if(S.swapped&&end-Date.now()>limit(S)-800)return;swap()};
+  if(S?.stage!='run')return;if(Date.now()>=end){back=[];if(S.swap)S={...draw(),swapped:true};S.stage='answer';clock(FLASH+limit(S));honk();$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),FLASH);render()}else if(++tick%5==0)tone(900,0,.04,.08,'square')},100);
+// Before the honk a Swap is blind: play goes on, and the new question only appears at the honk, with one clock to read and answer it. After the honk only Clue works.
+$('a').onclick=step(()=>{if(S.stage=='run')S.swap=true});
 $('b').onclick=step(()=>{const w=[1,2,3].filter(o=>!S.gone.includes(o));S.gone.push(w[Math.random()*w.length|0])});
 $('undo').onclick=()=>{S=back.pop();resume();render()};$('snd').onclick=()=>{sound=!sound;store.set('goose-sound',sound);render()};
 
